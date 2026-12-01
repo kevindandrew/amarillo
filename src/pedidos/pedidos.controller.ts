@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -8,11 +9,13 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
+
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import type { JwtPayload } from '../auth/decorators/current-user.decorator.js';
+
 import { PedidosService } from './pedidos.service.js';
 import { CreatePedidoDto } from './dto/create-pedido.dto.js';
 import { UpdatePedidoDto } from './dto/update-pedido.dto.js';
@@ -42,6 +45,8 @@ export class PedidosController {
     return this.pedidosService.create(user.id, createPedidoDto);
   }
 
+  @UseGuards(RolesGuard)
+  @Roles('ADMIN')
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
