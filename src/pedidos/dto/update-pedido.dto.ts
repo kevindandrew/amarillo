@@ -1,4 +1,4 @@
-import { EstadoPedido } from '@prisma/client';
+import { EstadoPedido } from '../../generated/prisma/enums.js';
 import { IsEnum } from 'class-validator';
 
 export class UpdatePedidoDto {
